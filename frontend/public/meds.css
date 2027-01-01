@@ -1,0 +1,89 @@
+/* CardioOS — medication reminders (site layer) */
+.cmed-fab {
+  position: fixed; z-index: 60; inset-inline-start: 18px; bottom: 22px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px 12px 14px; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, #ff2357, #e70044);
+  color: #fff; font-family: Cairo, "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 15px;
+  box-shadow: 0 10px 30px rgba(231, 0, 68, .38), 0 2px 6px rgba(0, 0, 0, .25);
+  cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+}
+.cmed-fab:hover { transform: translateY(-1px); }
+.cmed-fab:active { transform: scale(.97); }
+.cmed-fab-ico { font-size: 18px; line-height: 1; }
+@media (max-width: 420px) { .cmed-fab-txt { display: none; } .cmed-fab { padding: 14px; } }
+
+.cmed-wrap { position: fixed; inset: 0; z-index: 70; font-family: Cairo, "Plus Jakarta Sans", system-ui, sans-serif; }
+.cmed-scrim { position: absolute; inset: 0; background: rgba(2, 6, 23, .62); opacity: 0; transition: opacity .22s ease; backdrop-filter: blur(2px); }
+.cmed-wrap.is-open .cmed-scrim { opacity: 1; }
+.cmed-sheet {
+  position: absolute; inset-inline: 0; bottom: 0; margin: 0 auto;
+  width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+  background: #0f172b; color: #f8fafc; border-radius: 26px 26px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 -18px 50px rgba(0, 0, 0, .55);
+  transform: translateY(18px); opacity: 0; transition: transform .24s ease, opacity .24s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.cmed-wrap.is-open .cmed-sheet { transform: translateY(0); opacity: 1; }
+.cmed-head { position: sticky; top: 0; background: #0f172b; padding: 14px 16px 8px; border-bottom: 1px solid rgba(255, 255, 255, .06); z-index: 2; }
+.cmed-head-row { display: flex; align-items: center; gap: 8px; }
+.cmed-head-spacer { width: 36px; }
+.cmed-title { flex: 1; margin: 0; font-size: 19px; font-weight: 800; text-align: center; letter-spacing: 0; }
+.cmed-icon-btn { width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: #e2e8f0; font-size: 20px; line-height: 1; cursor: pointer; }
+.cmed-body { padding: 14px 16px 22px; display: flex; flex-direction: column; gap: 12px; }
+.cmed-muted { color: #94a3b8; font-size: 13px; }
+.cmed-sub { margin: 8px 0 2px; font-size: 13px; font-weight: 700; color: #cbd5e1; }
+.cmed-strip { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 35, 87, .16), rgba(0, 183, 215, .14)); border: 1px solid rgba(255, 255, 255, .08); }
+.cmed-strip-num { font-size: 24px; font-weight: 800; color: #fff; }
+.cmed-strip-lbl { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
+.cmed-empty { text-align: center; padding: 18px 8px 6px; }
+.cmed-empty-ico { font-size: 34px; margin-bottom: 6px; }
+.cmed-empty p { margin: 4px 0; font-size: 14px; }
+.cmed-list { display: flex; flex-direction: column; gap: 8px; }
+.cmed-dose { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .07); }
+.cmed-dose.is-done { opacity: .62; }
+.cmed-dose-time { min-width: 62px; font-size: 13px; font-weight: 700; color: #00b7d7; }
+.cmed-dose-main { flex: 1; min-width: 0; }
+.cmed-dose-name { font-size: 15px; font-weight: 700; }
+.cmed-take { border: 1px solid rgba(255, 35, 87, .5); background: rgba(255, 35, 87, .16); color: #ffdbe4; font-family: inherit; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 12px; cursor: pointer; }
+.cmed-take.is-done { border-color: rgba(34, 197, 94, .5); background: rgba(34, 197, 94, .16); color: #bbf7d0; cursor: default; }
+.cmed-meds { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.cmed-med { position: relative; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .07); }
+.cmed-med-name { font-size: 14.5px; font-weight: 700; padding-inline-end: 52px; }
+.cmed-del { position: absolute; inset-inline-end: 10px; top: 10px; border: 0; background: transparent; color: #fda4af; font-family: inherit; font-size: 12px; cursor: pointer; }
+.cmed-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cmed-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: rgba(0, 183, 215, .14); border: 1px solid rgba(0, 183, 215, .3); color: #a5f3fc; font-size: 12px; font-weight: 600; }
+.cmed-chip-btn { cursor: pointer; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #e2e8f0; font-family: inherit; }
+.cmed-chip-btn:hover { border-color: rgba(255, 35, 87, .5); }
+.cmed-chip-on { background: rgba(255, 35, 87, .16); border-color: rgba(255, 35, 87, .4); color: #ffdbe4; }
+.cmed-chip-x { border: 0; background: transparent; color: inherit; font-size: 14px; line-height: 1; cursor: pointer; padding: 0 0 0 2px; }
+.cmed-primary { width: 100%; border: 0; border-radius: 16px; padding: 14px; font-family: inherit; font-size: 16px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff2357, #e70044); box-shadow: 0 10px 24px rgba(231, 0, 68, .3); cursor: pointer; }
+.cmed-primary:disabled { opacity: .7; cursor: default; }
+.cmed-secondary { border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #e2e8f0; font-family: inherit; font-weight: 700; font-size: 14px; padding: 12px 14px; border-radius: 14px; cursor: pointer; }
+.cmed-form { display: flex; flex-direction: column; gap: 6px; }
+.cmed-label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+.cmed-input { width: 100%; box-sizing: border-box; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); color: #f8fafc; font-family: inherit; font-size: 16px; }
+.cmed-input:focus { outline: none; border-color: rgba(255, 35, 87, .6); box-shadow: 0 0 0 3px rgba(255, 35, 87, .16); }
+.cmed-input-time { max-width: 150px; }
+.cmed-chips-quick { margin: 8px 0 2px; }
+.cmed-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cmed-preset { display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 12px 6px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: #e2e8f0; font-family: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.cmed-preset.is-on { border-color: rgba(255, 35, 87, .6); background: rgba(255, 35, 87, .14); }
+.cmed-preset-times { font-size: 10.5px; font-weight: 600; color: #94a3b8; }
+.cmed-custom { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.cmed-lead { margin: 0; font-size: 14.5px; color: #e2e8f0; }
+.cmed-hint { margin: 0; text-align: center; font-size: 12px; color: #94a3b8; }
+.cmed-docrow { text-align: start; width: 100%; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .04); border-radius: 16px; padding: 12px 14px; color: inherit; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+.cmed-docrow-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cmed-docrow-pct { font-size: 15px; font-weight: 800; color: #34d399; }
+.cmed-docrow-pct.is-low { color: #fb7185; }
+.cmed-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.cmed-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #00b7d7, #34d399); }
+.cmed-loglist { display: flex; flex-direction: column; gap: 6px; }
+.cmed-logrow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; font-size: 13px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .035); }
+.cmed-logstatus { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.cmed-logstatus.is-taken { background: rgba(34, 197, 94, .16); color: #bbf7d0; }
+.cmed-logstatus.is-skipped { background: rgba(251, 113, 133, .16); color: #fecdd3; }
+.cmed-toast { position: fixed; z-index: 80; inset-inline: 0; bottom: 92px; margin: 0 auto; width: max-content; max-width: 90vw; padding: 11px 18px; border-radius: 999px; background: #0f172b; color: #fff; font-family: Cairo, system-ui, sans-serif; font-size: 13.5px; font-weight: 700; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 12px 30px rgba(0, 0, 0, .45); opacity: 1; transition: opacity .4s ease, transform .4s ease; }
+.cmed-toast.is-out { opacity: 0; transform: translateY(6px); }

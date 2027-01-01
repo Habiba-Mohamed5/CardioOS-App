@@ -1,0 +1,27 @@
+# CardioOS API: one Worker that serves the built front end as static assets
+# and handles every /api route against D1.
+name = "cardioos-api"
+main = "index.js"
+compatibility_date = "2025-11-01"
+
+# Static assets. Build the front end first: cd ../frontend && npm run build
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cardioos"
+database_id = "<your-d1-database-id>"
+
+[vars]
+MODEL = "gemini-3.5-flash-lite"
+EMBED_MODEL = "gemini-embedding-001"
+MIN_SIM = "0.62"
+ALLOWED_ORIGINS = "https://cardioos.pages.dev"
+WORKER_NAME = "cardioos-api"
+
+# Secrets, set with `npx wrangler secret put <NAME>` and never committed:
+#   GEMINI_API_KEY    chat, photo reading and embeddings
+#   RESEND_API_KEY    verification and password-reset email
+#   ADMIN_TOKEN       the admin panel and /api/admin routes
